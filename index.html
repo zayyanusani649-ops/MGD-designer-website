@@ -1,254 +1,692 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MGD Designer — creative graphic design, responsive HTML websites and Microsoft Word document formatting.">
-  <title>MGD Designer | Create • Design • Inspire</title>
-  <style>
-    :root{
-      --ink:#101411; --green:#073d32; --green2:#0c5947; --gold:#e8b72e;
-      --cream:#f7f5ee; --muted:#b9c4bc; --white:#fff;
-      --shadow:0 18px 55px rgba(0,0,0,.22);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--ink);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:10;background:rgba(12,20,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,183,46,.2)}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{font-weight:900;letter-spacing:1px;font-size:1.35rem}
-    .brand span{color:var(--gold)}
-    nav{display:flex;align-items:center;gap:26px;font-size:.92rem;color:#e5e9e5}
-    nav a:hover{color:var(--gold)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;background:var(--gold);color:#17150d;font-weight:800;border:1px solid var(--gold);transition:.2s}
-    .btn:hover{transform:translateY(-2px);box-shadow:0 9px 25px rgba(232,183,46,.2)}
-    .btn-outline{background:transparent;color:var(--gold)}
-    .hero{position:relative;overflow:hidden;padding:100px 0 90px;background:radial-gradient(circle at 85% 20%,rgba(232,183,46,.18),transparent 27%),linear-gradient(120deg,#101411 20%,#073d32 100%)}
-    .hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(232,183,46,.22);border-radius:50%;right:-130px;top:-150px;box-shadow:0 0 0 35px rgba(232,183,46,.035),0 0 0 75px rgba(232,183,46,.025)}
-    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:54px}
-    .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-weight:800;font-size:.78rem}
-    h1{font-size:clamp(2.7rem,6vw,5.3rem);line-height:1.04;letter-spacing:-2px;margin:18px 0}
-    h1 span{color:var(--gold)}
-    .lead{color:#d0d9d2;font-size:1.1rem;max-width:610px}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
-    .hero-card{background:linear-gradient(145deg,#164f40,#09271f);border:1px solid rgba(232,183,46,.35);border-radius:28px;padding:28px;box-shadow:var(--shadow);transform:rotate(2deg)}
-    .hero-card img{width:100%;display:block;border-radius:15px;object-fit:cover}
-    .mini-line{display:flex;justify-content:space-between;gap:10px;color:#e5e9e5;font-size:.85rem;margin-top:16px}
-    section{padding:82px 0}
-    .section-head{text-align:center;max-width:700px;margin:0 auto 42px}
-    .section-head h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0 12px}
-    .section-head p{color:var(--muted);margin:0}
-    .services{background:var(--cream);color:var(--ink)}
-    .services .section-head p{color:#5f6b63}
-    .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-    .service{padding:25px 22px;border-radius:18px;background:#fff;border:1px solid #e7e5dc;box-shadow:0 10px 25px rgba(0,0,0,.05)}
-    .icon{width:46px;height:46px;border-radius:14px;background:#fff2c6;color:#805d00;display:grid;place-items:center;font-size:1.35rem}
-    .service h3{margin:16px 0 7px;font-size:1.08rem}
-    .service p{margin:0;color:#68736b;font-size:.92rem}
-    .portfolio{background:#111914}
-    .portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-    .work{overflow:hidden;border-radius:20px;background:#1a241e;border:1px solid rgba(255,255,255,.09)}
-    .work img{width:100%;height:310px;object-fit:cover;display:block;background:#eee;transition:transform .35s}
-    .work:hover img{transform:scale(1.025)}
-    .work-info{padding:19px 21px}
-    .work-info h3{margin:0 0 4px}
-    .work-info p{margin:0;color:var(--muted);font-size:.9rem}
-    .note{margin:24px auto 0;max-width:850px;padding:15px 18px;border-left:3px solid var(--gold);background:#1a241e;color:#cbd5ce;border-radius:0 12px 12px 0;font-size:.9rem}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-    .about h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:10px 0 18px}
-    .about p{color:var(--muted)}
-    .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
-    .checks span{color:#e9eee9}.checks b{color:var(--gold);margin-right:8px}
-    .promise{padding:30px;border:1px solid rgba(232,183,46,.28);border-radius:22px;background:linear-gradient(145deg,#123c30,#18231c)}
-    .promise h3{margin-top:0;color:var(--gold)}
-    .promise p{color:#d0d9d2}
-    .cta{background:linear-gradient(110deg,#0b3d31,#111914);text-align:center;border-top:1px solid rgba(232,183,46,.2);border-bottom:1px solid rgba(232,183,46,.2)}
-    .cta h2{font-size:clamp(2rem,4vw,3.2rem);margin:8px 0}
-    .cta p{color:#cbd5ce;margin:0 auto 25px;max-width:620px}
-    footer{padding:28px 0;color:#aeb9b1;font-size:.88rem}
-    .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    .small{font-size:.78rem;color:#829087}
-    @media(max-width:850px){.hero-grid,.about-grid{grid-template-columns:1fr}.hero-card{max-width:560px}.service-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:600px){.nav{height:auto;padding:16px 0;align-items:flex-start}.nav nav{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:.8rem}.nav .btn{display:none}.hero{padding:72px 0}.service-grid,.portfolio-grid{grid-template-columns:1fr}.work img{height:auto;max-height:380px;object-fit:contain}.checks{grid-template-columns:1fr}section{padding:65px 0}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MGD Designer - Professional graphic design, flyer design, logo design, business cards and website services.">
+<title>MGD Designer | Creative Design Studio</title>
+
+<style>
+:root {
+  --blue: #2446d8;
+  --purple: #7138c8;
+  --dark: #11152b;
+  --light: #f6f7ff;
+  --white: #ffffff;
+  --orange: #ff9257;
+  --muted: #68708a;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.wrap {
+  width: min(1140px, 91%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 20px rgba(20,30,80,.07);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--dark);
+}
+
+.brand span { color: var(--blue); }
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+nav a:hover { color: var(--blue); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 23px;
+  border-radius: 9px;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+  transition: .25s;
+  border: 2px solid var(--blue);
+}
+
+.btn:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(75,65,200,.2);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue);
+}
+
+.hero {
+  padding: 95px 0;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,146,87,.2), transparent 25%),
+    linear-gradient(120deg, #101a48, #293fbd 58%, #7138c8);
+  color: white;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.eyebrow {
+  color: var(--orange);
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem, 6vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 18px 0;
+}
+
+.hero h1 span { color: #ffb27f; }
+
+.lead {
+  color: #e5e9ff;
+  font-size: 1.08rem;
+  max-width: 580px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.hero .btn {
+  background: white;
+  color: var(--blue);
+  border-color: white;
+}
+
+.hero .btn-outline {
+  background: transparent;
+  color: white;
+  border-color: rgba(255,255,255,.65);
+}
+
+.hero-card {
+  padding: 18px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 25px 65px rgba(0,0,0,.2);
+  transform: rotate(2deg);
+}
+
+.hero-card img {
+  width: 100%;
+  display: block;
+  border-radius: 15px;
+  background: white;
+}
+
+.hero-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 3px 2px;
+  font-size: .88rem;
+}
+
+section { padding: 85px 0; }
+
+.section-head {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 43px;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  margin: 10px 0;
+  color: var(--dark);
+}
+
+.section-head p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.section-head .eyebrow { color: var(--blue); }
+
+.services { background: var(--light); }
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.service {
+  background: white;
+  border: 1px solid #e7e9f8;
+  border-radius: 17px;
+  padding: 25px 22px;
+  box-shadow: 0 9px 28px rgba(25,40,100,.05);
+  transition: .25s;
+}
+
+.service:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(25,40,100,.1);
+}
+
+.service-icon {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #edf0ff;
+  color: var(--blue);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.service h3 { margin: 17px 0 7px; font-size: 1.05rem; }
+
+.service p { color: var(--muted); font-size: .91rem; margin: 0; }
+
+.portfolio { background: white; }
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.work {
+  overflow: hidden;
+  border-radius: 17px;
+  background: white;
+  border: 1px solid #e7e9f5;
+  box-shadow: 0 10px 30px rgba(25,40,100,.07);
+  transition: .25s;
+}
+
+.work:hover { transform: translateY(-5px); }
+
+.work img {
+  display: block;
+  width: 100%;
+  height: 270px;
+  object-fit: contain;
+  background: #f2f3fa;
+  padding: 8px;
+}
+
+.work-info { padding: 17px 19px; }
+
+.work-info h3 { margin: 0 0 4px; font-size: 1rem; }
+
+.work-info p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+.portfolio-category {
+  margin-top: 50px;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  margin: 0 0 20px;
+  color: var(--dark);
+}
+
+.about {
+  background: var(--light);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about h2 {
+  font-size: clamp(2rem,4vw,3rem);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+
+.about p { color: var(--muted); }
+
+.about .eyebrow { color: var(--blue); }
+
+.promise {
+  padding: 35px;
+  border-radius: 22px;
+  color: white;
+  background: linear-gradient(140deg, var(--blue), var(--purple));
+  box-shadow: 0 18px 45px rgba(75,65,200,.2);
+}
+
+.promise h3 { font-size: 1.6rem; margin-top: 0; }
+
+.promise p { color: #eef0ff; }
+
+.contact {
+  text-align: center;
+  color: white;
+  background: linear-gradient(120deg, #17245e, #5130a8);
+}
+
+.contact h2 {
+  font-size: clamp(2rem,4vw,3.1rem);
+  margin: 12px 0;
+}
+
+.contact p {
+  color: #e4e7ff;
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+.contact .eyebrow { color: #ffb27f; }
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.contact .btn {
+  background: white;
+  border-color: white;
+  color: var(--blue);
+}
+
+.contact .btn-outline {
+  background: transparent;
+  color: white;
+  border-color: white;
+}
+
+.orders { background: #f6f7ff; text-align: center; }
+
+.order-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.order-card {
+  padding: 27px 20px;
+  background: white;
+  border: 1px solid #e4e7f7;
+  border-radius: 17px;
+  box-shadow: 0 9px 25px rgba(25,40,100,.06);
+}
+
+.order-card h3 { margin: 0 0 8px; }
+
+.order-card p {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 0 0 20px;
+}
+
+.order-card .btn { width: 100%; }
+
+footer {
+  background: #10152f;
+  color: #dce1ff;
+  padding: 35px 0;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.foot-brand {
+  color: white;
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.foot-brand span { color: #9f8bff; }
+
+.small { color: #aab2d6; font-size: .82rem; }
+
+@media(max-width:900px) {
+  .hero-grid, .about-grid { grid-template-columns: 1fr; }
+  .hero-card { max-width: 570px; }
+  .service-grid { grid-template-columns: repeat(2,1fr); }
+  .portfolio-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  .nav { padding: 14px 0; flex-wrap: wrap; }
+  nav { gap: 13px; font-size: .8rem; }
+  .nav > .btn { display: none; }
+  .hero { padding: 65px 0; }
+  .hero h1 { letter-spacing: -1px; }
+  section { padding: 65px 0; }
+  .service-grid, .portfolio-grid, .order-grid { grid-template-columns: 1fr; }
+  .work img { height: auto; max-height: 400px; }
+  .promise { padding: 25px; }
+}
+</style>
 </head>
+
 <body>
+
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home">MGD <span>DESIGNER</span></a>
     <nav aria-label="Main navigation">
-      <a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <a class="btn" href="#contact">Let's work</a>
+    <a class="btn" href="#orders">Hire Me</a>
   </div>
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Create · Design · Inspire</div>
-        <h1>Ideas made <span>clear.</span><br>Design made memorable.</h1>
-        <p class="lead">I create clean, professional graphic designs, simple responsive HTML websites, and neatly formatted Microsoft Word documents to help people and businesses present themselves with confidence.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#portfolio">Explore my work</a>
-          <a class="btn btn-outline" href="#services">View services</a>
-        </div>
-      </div>
-      <div class="hero-card">
-        <img src="assets/mgd-brand-showcase.png" alt="MGD Designer brand and graphic design services showcase">
-        <div class="mini-line"><strong>MGD Designer</strong><span>Creative solutions</span></div>
+
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Create · Design · Inspire</div>
+      <h1>Creative Ideas.<br><span>Beautiful Designs.</span></h1>
+      <p class="lead">
+        Welcome to MGD Designer. I create attractive graphic designs,
+        professional flyers, logos, business cards, responsive websites
+        and neatly formatted Microsoft Word documents.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#portfolio">Explore My Work</a>
+        <a class="btn btn-outline" href="#contact">Contact Me</a>
       </div>
     </div>
-  </section>
 
-  <section class="services" id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">What I can do</div>
-        <h2>Services for your next idea</h2>
-        <p>Thoughtful design and practical digital support, with clear communication from start to finish.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service"><div class="icon">✦</div><h3>Logo & Brand Design</h3><p>Distinctive logo concepts and consistent visual identity for your brand.</p></article>
-        <article class="service"><div class="icon">▤</div><h3>Flyers & Posters</h3><p>Promotional graphics designed to communicate your message clearly.</p></article>
-        <article class="service"><div class="icon">▣</div><h3>Business Cards</h3><p>Smart, professional business cards for a confident first impression.</p></article>
-        <article class="service"><div class="icon">⌘</div><h3>Social Media Graphics</h3><p>Eye-catching posts and banners for your online presence.</p></article>
-        <article class="service"><div class="icon">⌘</div><h3>HTML Websites</h3><p>Simple, responsive web pages built with HTML and CSS.</p></article>
-        <article class="service"><div class="icon">▧</div><h3>Microsoft Word</h3><p>Clean document formatting, page layout, and professional presentation.</p></article>
-        <article class="service"><div class="icon">▱</div><h3>Certificates & ID Cards</h3><p>Organized, polished layouts for certificates and identification cards.</p></article>
-        <article class="service"><div class="icon">✓</div><h3>Custom Design Support</h3><p>Friendly collaboration to shape your idea into a finished design.</p></article>
+    <div class="hero-card">
+      <img src="assets/mgd-brand-showcase.png" alt="MGD Designer brand showcase">
+      <div class="hero-caption">
+        <strong>MGD Designer</strong>
+        <span>Creative Design Studio</span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="portfolio" id="portfolio">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Selected work</div>
-        <h2>A look at my design projects</h2>
-        <p>A few graphic design samples showing brand presentation, promotional flyers and business card layouts.</p>
-      </div>
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What I offer</div>
+      <h2>My Creative Services</h2>
+      <p>Creative and practical solutions to help your business and ideas stand out.</p>
+    </div>
+
+    <div class="service-grid">
+      <article class="service">
+        <div class="service-icon">✦</div>
+        <h3>Logo Design</h3>
+        <p>Unique and professional logos for brands and businesses.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">▤</div>
+        <h3>Flyer Design</h3>
+        <p>Attractive flyers for events, promotions and businesses.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">▣</div>
+        <h3>Business Cards</h3>
+        <p>Professional business card designs that make a good impression.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">◈</div>
+        <h3>Social Media Design</h3>
+        <p>Creative graphics for social media pages and promotions.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">⌘</div>
+        <h3>HTML Websites</h3>
+        <p>Simple, responsive and attractive websites for your needs.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">▧</div>
+        <h3>Microsoft Word</h3>
+        <p>Document formatting, editing and professional page layouts.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">▱</div>
+        <h3>Certificates & ID Cards</h3>
+        <p>Clean and organized certificate and ID card layouts.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">✧</div>
+        <h3>Custom Design</h3>
+        <p>Creative design support based on your project requirements.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">My work</div>
+      <h2>Creative Portfolio</h2>
+      <p>Explore selected graphic design projects and samples.</p>
+    </div>
+
+    <div class="portfolio-category">
+      <h3 class="category-title">Flyer Designs</h3>
       <div class="portfolio-grid">
         <article class="work">
-          <img src="assets/mgd-brand-showcase.png" alt="MGD Designer graphic design brand showcase">
-          <div class="work-info"><h3>MGD Designer — Brand Showcase</h3><p>Graphic design services and visual identity presentation.</p></div>
+          <img src="file_00000000ed6c81f4b763e622e45a6a91[1].png" alt="Flyer design sample 1">
+          <div class="work-info"><h3>Promotional Flyer</h3><p>Flyer Design</p></div>
         </article>
         <article class="work">
-          <img src="assets/zaynover-business-card.png" alt="Zaynover Interior business card design mockup">
-          <div class="work-info"><h3>Zaynover Interior — Business Card</h3><p>Green and gold business card concept and mockup.</p></div>
+          <img src="file_00000000cd1c81f4bb779bb8839d77bf[2].png" alt="Flyer design sample 2">
+          <div class="work-info"><h3>Creative Flyer</h3><p>Flyer Design</p></div>
         </article>
         <article class="work">
-          <img src="assets/zaynover-promo-flyer.png" alt="Zaynover Interior promotional graphic design flyer">
-          <div class="work-info"><h3>Zaynover Interior — Promotional Flyer</h3><p>Promotional layout for interior and graphic design services.</p></div>
+          <img src="file_00000000bfd881f4ba94e43d9af6cc3d[1].png" alt="Flyer design sample 3">
+          <div class="work-info"><h3>Business Flyer</h3><p>Flyer Design</p></div>
         </article>
         <article class="work">
-          <img src="assets/zaynover-interior-flyer.png" alt="Zaynover Interior services flyer">
-          <div class="work-info"><h3>Zaynover Interior — Services Flyer</h3><p>Service-focused flyer with a clear visual hierarchy.</p></div>
+          <img src="file_00000000bec471f4bc179179ee03f546[1].png" alt="Flyer design sample 4">
+          <div class="work-info"><h3>Event Flyer</h3><p>Flyer Design</p></div>
+        </article>
+        <article class="work">
+          <img src="file_00000000b000821090a9a34a92d0e5ee[1].png" alt="Flyer design sample 5">
+          <div class="work-info"><h3>Promotional Design</h3><p>Flyer Design</p></div>
         </article>
       </div>
-      <p class="note">Portfolio note: the samples above are design examples. Website development and Microsoft Word are listed as services, but no sample project is displayed for those services yet.</p>
     </div>
-  </section>
 
-  <section class="about" id="about">
-    <div class="wrap about-grid">
-      <div>
-        <div class="eyebrow">A little about me</div>
-        <h2>Creative work, clear communication.</h2>
-        <p>I’m MGD Designer. I enjoy helping individuals and small businesses turn their ideas into clean visual designs and useful digital materials. I focus on understanding the brief, paying attention to details, and delivering work that is easy to use.</p>
-        <div class="checks">
-          <span><b>✓</b>Careful attention to detail</span>
-          <span><b>✓</b>Friendly communication</span>
-          <span><b>✓</b>Clean, practical layouts</span>
-          <span><b>✓</b>Reliable collaboration</span>
-        </div>
+    <div class="portfolio-category">
+      <h3 class="category-title">Logo Designs</h3>
+      <div class="portfolio-grid">
+        <article class="work">
+          <img src="file_00000000756881f48026a7a6c7cfa437[1].png" alt="Logo design sample 1">
+          <div class="work-info"><h3>Brand Logo</h3><p>Logo Design</p></div>
+        </article>
+        <article class="work">
+          <img src="file_00000000506881f4b0ebf5605cb0faaf[1].png" alt="Logo design sample 2">
+          <div class="work-info"><h3>Creative Logo</h3><p>Logo Design</p></div>
+        </article>
       </div>
-      <aside class="promise">
-        <h3>Your idea matters.</h3>
-        <p>Tell me what you need, who it is for, and the style you like. I’ll work with you to create a result that fits your purpose.</p>
-        <p class="small">Please share your content, preferred colours, dimensions and deadline when requesting a project.</p>
-      </aside>
     </div>
-  </section>
 
-  <section class="cta" id="contact">
-    <div class="wrap">
-      <div class="eyebrow">Let's create something</div>
-      <h2>Have a project in mind?</h2>
-      <p>I'm ready to hear about your design, website or document project. Send a message through my Fiverr profile to discuss the details.</p>
-      <!-- Replace the # below with your Fiverr profile URL when it is ready. -->
-      <a href="https://wa.me/2347064470414" target="_blank" rel="noopener">Chat on WhatsApp</a>
-<a href="mailto:Zayyanusani090@gmail.com">Send Email</a>
-      <p class="small" style="margin-top:14px">Before publishing, replace the button link with your own Fiverr profile URL.</p>
+    <div class="portfolio-category">
+      <h3 class="category-title">Business Card Designs</h3>
+      <div class="portfolio-grid">
+        <article class="work">
+          <img src="file_000000006de882438724817ba6e0ac83[1].png" alt="Business card sample 1">
+          <div class="work-info"><h3>Business Card</h3><p>Business Card Design</p></div>
+        </article>
+        <article class="work">
+          <img src="file_00000000de1881f4a2fba2686bf3255f[1].png" alt="Business card sample 2">
+          <div class="work-info"><h3>Professional Card</h3><p>Business Card Design</p></div>
+        </article>
+        <article class="work">
+          <img src="file_000000003b7881f48a4d6382f45691e8[1].png" alt="Business card sample 3">
+          <div class="work-info"><h3>Creative Business Card</h3><p>Business Card Design</p></div>
+        </article>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">About MGD Designer</div>
+      <h2>Designing ideas into something special.</h2>
+      <p>
+        MGD Designer provides creative design and digital services
+        for individuals, small businesses and brands. My focus is on
+        understanding each project, paying attention to details and
+        creating work that communicates clearly.
+      </p>
+      <p>
+        Whether you need a flyer, logo, business card, website or
+        document formatting, I am ready to discuss your project.
+      </p>
+    </div>
+
+    <aside class="promise">
+      <h3>Your idea deserves a great design.</h3>
+      <p>
+        Share your idea, preferred colours, content and requirements.
+        Let's work together to create something that fits your purpose.
+      </p>
+      <a class="btn" href="#contact">Let's Talk</a>
+    </aside>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Let's Work Together</h2>
+    <p>
+      Have a project in mind? Contact me to discuss your design,
+      website or document needs.
+    </p>
+    <div class="contact-actions">
+      <a class="btn" href="https://wa.me/2347064470414" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn btn-outline" href="mailto:Zayyanusani090@gmail.com">Send an Email</a>
+    </div>
+  </div>
+</section>
+
+<section class="orders" id="orders">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Order directly</div>
+      <h2>Hire Me on Fiverr</h2>
+      <p>Choose the service you need and visit my Fiverr Gig to place an order.</p>
+    </div>
+
+    <div class="order-grid">
+      <article class="order-card">
+        <h3>Flyer Design</h3>
+        <p>Professional and attractive flyers for your business or event.</p>
+        <a class="btn" href="https://www.fiverr.com/s/43z5aZ1" target="_blank" rel="noopener">Order Flyer</a>
+      </article>
+
+      <article class="order-card">
+        <h3>Logo Design</h3>
+        <p>Creative logo designs for brands and businesses.</p>
+        <a class="btn" href="https://www.fiverr.com/s/VrD1A3B" target="_blank" rel="noopener">Order Logo</a>
+      </article>
+
+      <article class="order-card">
+        <h3>Business Card</h3>
+        <p>Professional business cards for your brand or company.</p>
+        <a class="btn" href="https://www.fiverr.com/s/NeW1ArN" target="_blank" rel="noopener">Order Business Card</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 </main>
 
-
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <!-- Fiverr Order Section -->
-<section style="padding:40px 20px; text-align:center; background:#f8f8f8;">
-  <h2>Order My Services on Fiverr</h2>
-  <p>Choose a service and place your order directly on Fiverr.</p>
-
-  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-top:25px;">
-
-    <a href="https://www.fiverr.com/s/43z5aZ1" target="_blank"
-       style="background:#1dbf73; color:white; padding:15px 25px; border-radius:8px; text-decoration:none;">
-       Order Flyer Design
-    </a>
-
-    <a href="https://www.fiverr.com/s/VrD1A3B" target="_blank"
-       style="background:#1dbf73; color:white; padding:15px 25px; border-radius:8px; text-decoration:none;">
-       Order Logo Design
-    </a>
-
-    <a href="https://www.fiverr.com/s/NeW1ArN" target="_blank"
-       style="background:#1dbf73; color:white; padding:15px 25px; border-radius:8px; text-decoration:none;">
-       Order Business Card
-    </a>
-
-  </div>
-</section>
-<!-- End Fiverr Order Section -->
-
-  <!-- MGD DESIGNER PORTFOLIO -->
-<section style="padding:40px 20px; text-align:center;">
-  <h2>My Creative Portfolio</h2>
-  <p>Explore some of my recent design works.</p>
-
-  <h3>Flyer Design</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;">
-    <img src="file_00000000ed6c81f4b763e622e45a6a91[1].png" style="width:100%;border-radius:10px;">
-    <img src="file_00000000cd1c81f4bb779bb8839d77bf[2].png" style="width:100%;border-radius:10px;">
-    <img src="file_00000000bfd881f4ba94e43d9af6cc3d[1].png" style="width:100%;border-radius:10px;">
-    <img src="file_00000000bec471f4bc179179ee03f546[1].png" style="width:100%;border-radius:10px;">
-    <img src="file_00000000b000821090a9a34a92d0e5ee[1].png" style="width:100%;border-radius:10px;">
-  </div>
-
-  <h3>Logo Design</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;">
-    <img src="file_00000000756881f48026a7a6c7cfa437[1].png" style="width:100%;border-radius:10px;">
-    <img src="file_00000000506881f4b0ebf5605cb0faaf[1].png" style="width:100%;border-radius:10px;">
-  </div>
-
-  <h3>Business Card Design</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;">
-    <img src="file_000000006de882438724817ba6e0ac83[1].png" style="width:100%;border-radius:10px;">
-    <img src="file_00000000de1881f4a2fba2686bf3255f[1].png" style="width:100%;border-radius:10px;">
-    <img src="file_000000003b7881f48a4d6382f45691e8[1].png" style="width:100%;border-radius:10px;">
-  </div>
-</section>
-<!-- END PORTFOLIO -->
-  
-  <footer>
+<footer>
   <div class="wrap foot">
-    <div><strong>MGD <span style="color:var(--gold)">DESIGNER</span></strong><br><span class="small">Create · Design · Inspire</span></div>
-    <div>© <span id="year"></span> MGD Designer. All rights reserved.</div>
+    <div>
+      <div class="foot-brand">MGD <span>DESIGNER</span></div>
+      <div class="small">Create · Design · Inspire</div>
+    </div>
+    <div class="small">© <span id="year"></span> MGD Designer. All rights reserved.</div>
   </div>
 </footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
